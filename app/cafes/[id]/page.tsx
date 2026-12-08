@@ -11,6 +11,7 @@ import {
   parkingFeeLabel,
   parkingPlaceLabel,
 } from "@/lib/cafe-labels";
+import { CheckForm } from "./check-form";
 
 // S3. 손님이 조건과 확인 날짜를 본다 (docs/slices.md)
 export default function CafePage({ params }: PageProps<"/cafes/[id]">) {
@@ -104,6 +105,8 @@ async function CafeDetail({ id }: { id: string }) {
               ]
         }
       />
+
+      <CheckForm cafeId={id} />
     </>
   );
 }
