@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# Supabase 주소·키가 들어 있는 파일 (위 .env* 로도 막히지만, 한눈에 보이게 따로 적어 둬요)
+.env.local
 
 # vercel
 .vercel
