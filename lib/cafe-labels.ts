@@ -38,6 +38,16 @@ export function label(table: Record<string, string>, value: string | null) {
   return (value && table[value]) || NEEDS_CHECK;
 }
 
+// 시간(예: 손님이 남긴 시간) → 한국 날짜 "2026-12-08"
+export function toKoreaDate(time: string | number | Date) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(time));
+}
+
 // "2026-12-01" → "12월 1일" (시간대 영향을 받지 않게 글자로 나눠요)
 export function formatDate(date: string) {
   const [, month, day] = date.slice(0, 10).split("-");
